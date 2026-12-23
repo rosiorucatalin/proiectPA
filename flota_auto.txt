@@ -1,0 +1,25 @@
+1;Dacia;Logan;2021;45000;120.50;da
+2;Volkswagen;Golf;2019;82000;160.00;nu
+3;Skoda;Octavia;2022;31000;185.00;da
+4;Toyota;Corolla;2020;54000;175.00;da
+5;Renault;Clio;2018;98000;110.00;da
+6;Ford;Focus;2021;41000;155.00;nu
+7;BMW;Seria 3;2020;67000;290.00;da
+8;Audi;A4;2019;79000;275.50;nu
+9;Hyundai;i30;2022;28000;145.00;da
+10;Mercedes-Benz;Clasa C;2021;52000;340.00;da
+11;Dacia;Duster;2023;15000;165.00;da
+12;Volkswagen;Passat;2018;112000;190.00;nu
+13;Opel;Astra;2017;135000;105.00;da
+14;Kia;Ceed;2021;39000;140.00;da
+15;Mazda;3;2020;48000;165.50;da
+16;Peugeot;208;2022;22000;130.00;nu
+17;Toyota;RAV4;2023;19000;260.00;da
+18;Skoda;Superb;2020;63000;220.00;da
+19;Renault;Megane;2019;88000;145.00;nu
+20;Ford;Kuga;2022;34000;235.00;da
+21;Honda;Civic;2019;71000;170.00;da
+22;Volkswagen;Tiguan;2021;46000;245.00;da
+23;Dacia;Sandero;2022;29000;100.00;da
+24;Seat;Leon;2018;95000;135.00;nu
+25;Volvo;XC60;2021;58000;320.00;da
