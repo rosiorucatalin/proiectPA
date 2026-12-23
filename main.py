@@ -29,15 +29,24 @@ def citest_date(nume_fisier):
 
 # Salvare date
 
+def salveaza_date(nume_fisier, flota):
+    f = open(nume_fisier, "w", encoding="utf-8")
+    for id_flota in flota:
+        e = flota[id_flota]
+        f.write(str(id_flota) + ";" + e["marca"] + ";" + e["model"] + ";" + e["an_fabricatie"] + ";" + str(e["km"]) + ";" + str(e["pret_zi"]) + "\n")
+    f.close()
+    print("Datele au fost salvate in", nume_fisier)
+
 # Afisare fisier
 
 def afiseaza_fisier():
-    print("-" * 62)
-    print(f"{'ID':<4}{'Marca':<14}{'Model':<12}{'An fabricatie':<15}{'Km':<8}{'Pret zi':<7}")
-    print("-" * 62)
+    print("-" * 80)
+    print(f"{'ID':<4}{'Marca':<14}{'Model':<14}{'An fabricatie':<15}{'Km':<10}{'Pret zi':<10}{'Disponibila':<12}")
+    print("-" * 80)
     
 def afiseaza_flota(id_flota, e):
-    print(f"{id_flota:<4}{e['marca']:<14}{e['model']:<12}{e['an_fabricatie']:<15}{e['km']:<8}{e['pret_zi']:<7}")
+    disp = "Da" if e['disponibila'] else "Nu"
+    print(f"{id_flota:<4}{e['marca']:<14}{e['model']:<14}{e['an_fabricatie']:<15}{e['km']:<10}{e['pret_zi']:<10}{disp:<12}")
         
 def listeaza(flota, lista_id=None):
     if len(flota) == 0:
@@ -50,6 +59,10 @@ def listeaza(flota, lista_id=None):
         afiseaza_flota(id_flota, flota[id_flota])
     print("-" * 72)
     print("Total flota:", len(lista_id))
+    
+# Sortare
+
+def sorteaza(flota)
 
 def meniu():
     flota = citest_date(NUME_FISIER)
