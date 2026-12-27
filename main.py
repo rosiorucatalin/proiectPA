@@ -62,9 +62,34 @@ def listeaza(flota, lista_id=None):
     
 # Sortare
 
-def sorteaza(flota)
 
+
+# Meniu
 def meniu():
     flota = citest_date(NUME_FISIER)
+    print("S-au incarcat", len(flota), "masini din sifier!")
+    while True:
+        print("\n========== GESTIUNE FLOTA   ==========")
+        print("1. Listare masini")
+        print("2. Sortare masini")
+        print("3. Adaugare masina")
+        print("4. Stergere masina")
+        print("5. Actualizare masina")
+        print("6. Cautare masina")
+        print("7. Statistici")
+        print("8. Salvare in fisier")
+        print("0. Iesire")
+        optiune = input("Optiune dumneavoastra: ").strip()
+        if optiune == "1":
+            listeaza(flota)
+        elif optiune == "0":
+            r = input("Salvati modificarile inainte de iesire? (da/nu): ")
+            if r.lower() == "da":
+                salveaza_date(NUME_FISIER, flota)
+            print("Operatiune terminata cu succes!")
+            break
+        else:
+            print("Optiune invalida, incercati din nou!")
+    
     listeaza(flota)
 meniu()
