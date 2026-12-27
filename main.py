@@ -18,7 +18,7 @@ def citest_date(nume_fisier):
         masina = {
             "marca": campuri[1],
             "model": campuri[2],
-            "an_fabricatie": int(campuri[3]),
+            "an_fabricatie": str(campuri[3]),
             "km": int(campuri[4]),
             "pret_zi": float(campuri[5]),
             "disponibila": campuri[6].strip().lower() == "da"
@@ -30,11 +30,13 @@ def citest_date(nume_fisier):
 # Salvare date
 
 def salveaza_date(nume_fisier, flota):
-    f = open(nume_fisier, "w", encoding="utf-8")
-    for id_flota in flota:
-        e = flota[id_flota]
-        f.write(str(id_flota) + ";" + e["marca"] + ";" + e["model"] + ";" + e["an_fabricatie"] + ";" + str(e["km"]) + ";" + str(e["pret_zi"]) + "\n")
-    f.close()
+    with open(nume_fisier, "w", encoding="utf-8") as f:
+        for id_flota in flota:
+            e = flota[id_flota]
+            disp = "da" if e["disponibila"] else "nu"
+            f.write(
+                f"{id_flota};{e['marca']};{e['model']};{e['an_fabricatie']};{e['km']};{e['pret_zi']:.2f};{disp}\n"
+            )
     print("Datele au fost salvate in", nume_fisier)
 
 # Afisare fisier
@@ -62,26 +64,54 @@ def listeaza(flota, lista_id=None):
     
 # Sortare
 
+def sorteza(flota):
+    print("\nSortare dupa:")
+    print("1. Marca")
+    print("2. Pret")
+    print("3. Km")
+    print("4. Disponibilitate")
+    optiune = input("Alegeti criteriul: ")
+    
+    criterii = {"1": "marca", "2": "pret_zi", "3": "km", "4": "disponibila"}
 
+    if optiune not in criterii:
+        print("Optiune invalida.")
+        return
+    camp = criterii[optiune]
+    
+    ordine = input("Crescator (c) sau descrescator (d)? ").lower()
+    descrescator = (ordine == "d")
+    
+    id_flota = list(flota.keys())
+    n = len(id_flota)
+    for i in range (n - 1):
+        for j in range (n - 1 - i):
+            a = flota[id_flota[j]][camp]
+            b = flota[id_flota[j + 1]][camp]
+            if (not descrescator and a > b) or (descrescator and a < b):
+                id_flota[j], id_flota[j + 1] = id_flota[j + 1], id_flota[j]
+    listeaza(flota, id_flota)
 
 # Meniu
 def meniu():
     flota = citest_date(NUME_FISIER)
     print("S-au incarcat", len(flota), "masini din sifier!")
     while True:
-        print("\n========== GESTIUNE FLOTA   ==========")
+        print("\n========== GESTIUNE FLOTA ==========")
         print("1. Listare masini")
         print("2. Sortare masini")
-        print("3. Adaugare masina")
-        print("4. Stergere masina")
-        print("5. Actualizare masina")
-        print("6. Cautare masina")
-        print("7. Statistici")
-        print("8. Salvare in fisier")
+        # print("3. Adaugare masina")
+        # print("4. Stergere masina")
+        # print("5. Actualizare masina")
+        # print("6. Cautare masina")
+        # print("7. Statistici")
+        # print("8. Salvare in fisier")
         print("0. Iesire")
         optiune = input("Optiune dumneavoastra: ").strip()
         if optiune == "1":
             listeaza(flota)
+        elif optiune == "2":
+            sorteza(flota) 
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
             if r.lower() == "da":
