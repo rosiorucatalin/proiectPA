@@ -1,71 +1,27 @@
 # Gestionare flota auto
 
-Acesta este un program simplu, scris in Python, pentru afisarea si sortarea unei flote auto. Masinile sunt citite din fisierul `flota_auto.txt` si afisate intr-un tabel in consola.
+Proiect de facultate realizat in Python pentru afisarea si sortarea unei flote auto. Datele masinilor sunt pastrate in fisierul `flota_auto.txt`.
 
-## De ce ai nevoie
+## Cerinte
 
 - Python 3
-- Pachetul `tabulate`, folosit pentru afisarea tabelului
+- `tabulate`
 
-Instaleaza pachetul cu aceasta comanda:
+Instalarea pachetului necesar:
 
 ```powershell
 py -m pip install tabulate
 ```
 
-## Cum pornesti programul
+## Rulare
 
-Asigura-te ca `main.py` si `flota_auto.txt` sunt in acelasi folder. Deschide terminalul in folderul proiectului si ruleaza:
+Din folderul proiectului, ruleaza:
 
 ```powershell
 py main.py
 ```
 
-Programul cauta fisierul cu date in folderul din care il pornesti. Daca nu il gaseste, porneste cu lista goala.
+## Functionalitati
 
-## Ce poate face programul acum
-
-Din meniu poti:
-
-1. Sa vezi masinile din flota intr-un tabel.
-2. Sa le sortezi dupa marca, pretul pe zi, numarul de kilometri sau disponibilitate. Poti alege ordinea crescatoare sau descrescatoare.
-3. Sa iesi din program. Inainte de inchidere, poti alege daca vrei sa salvezi datele in fisier.
-
-Adaugarea, stergerea si modificarea masinilor, cautarea si statisticile nu sunt disponibile inca.
-
-## Fisierele proiectului
-
-```text
-proiectPA/
-|-- main.py         # Programul si meniul
-|-- flota_auto.txt  # Datele masinilor (25 de inregistrari)
-`-- README.md       # Informatii despre proiect
-```
-
-## Datele masinilor
-
-In `flota_auto.txt`, fiecare masina este scrisa pe un rand. Campurile sunt separate prin punct si virgula si trebuie pastrate in ordinea aceasta:
-
-```text
-id;marca;model;an_fabricatie;km;pret_zi;disponibila
-```
-
-| Camp | Ce reprezinta |
-|---|---|
-| `id` | Identificatorul masinii |
-| `marca` | Marca masinii |
-| `model` | Modelul masinii |
-| `an_fabricatie` | Anul fabricatiei |
-| `km` | Numarul de kilometri |
-| `pret_zi` | Pretul de inchiriere pe zi |
-| `disponibila` | `da` daca masina este disponibila, `nu` daca nu este |
-
-De exemplu:
-
-```text
-1;Dacia;Logan;2021;45000;120.50;da
-```
-
-## Dependinte
-
-In afara de Python, programul foloseste pachetul `tabulate`. Datele sunt pastrate local in fisierul text; nu este nevoie de o baza de date.
+- Afisarea masinilor intr-un tabel
+- Sortarea dupa marca, pret, kilometraj sau disponibilitate
