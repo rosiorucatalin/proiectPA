@@ -1,7 +1,8 @@
+from tabulate import tabulate
+
 NUME_FISIER = "flota_auto.txt"
 
 # Citire fisier
-
 def citest_date(nume_fisier):
     flota ={}
     try:
@@ -28,7 +29,6 @@ def citest_date(nume_fisier):
     return flota
 
 # Salvare date
-
 def salveaza_date(nume_fisier, flota):
     with open(nume_fisier, "w", encoding="utf-8") as f:
         for id_flota in flota:
@@ -40,30 +40,33 @@ def salveaza_date(nume_fisier, flota):
     print("Datele au fost salvate in", nume_fisier)
 
 # Afisare fisier
-
-def afiseaza_fisier():
-    print("-" * 80)
-    print(f"{'ID':<4}{'Marca':<14}{'Model':<14}{'An fabricatie':<15}{'Km':<10}{'Pret zi':<10}{'Disponibila':<12}")
-    print("-" * 80)
-    
-def afiseaza_flota(id_flota, e):
-    disp = "Da" if e['disponibila'] else "Nu"
-    print(f"{id_flota:<4}{e['marca']:<14}{e['model']:<14}{e['an_fabricatie']:<15}{e['km']:<10}{e['pret_zi']:<10}{disp:<12}")
-        
 def listeaza(flota, lista_id=None):
     if len(flota) == 0:
         print("Nu exista nici-o masina in baza de date")
         return
     if lista_id is None:
         lista_id = list(flota.keys())
-    afiseaza_fisier()
+
+    randuri = []
     for id_flota in lista_id:
-        afiseaza_flota(id_flota, flota[id_flota])
-    print("-" * 72)
+        e = flota[id_flota]
+        disp = "Da" if e["disponibila"] else "Nu"
+        randuri.append([
+            id_flota,
+            e["marca"],
+            e["model"],
+            e["an_fabricatie"],
+            e["km"],
+            f"{e['pret_zi']:.2f}",
+            disp
+        ])
+
+    antet = ["ID", "Marca", "Model", "An fabricatie", "Km", "Pret zi", "Disponibila"]
+    print(tabulate(randuri, headers=antet, tablefmt="grid"))
     print("Total flota:", len(lista_id))
+
     
 # Sortare
-
 def sorteza(flota):
     print("\nSortare dupa:")
     print("1. Marca")
@@ -121,5 +124,5 @@ def meniu():
         else:
             print("Optiune invalida, incercati din nou!")
     
-    listeaza(flota)
+    # listeaza(flota)
 meniu()
