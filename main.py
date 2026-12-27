@@ -62,7 +62,7 @@ def listeaza(flota, lista_id=None):
         ])
 
     antet = ["ID", "Marca", "Model", "An fabricatie", "Km", "Pret zi", "Disponibila"]
-    print(tabulate(randuri, headers=antet, tablefmt="grid"))
+    print(tabulate(randuri, headers=antet, tablefmt="fancy_grid"))
     print("Total flota:", len(lista_id))
 
     
