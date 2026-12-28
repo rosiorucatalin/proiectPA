@@ -160,6 +160,21 @@ def sterge(flota):
     else:
         print("Stergere anulata!")
 
+
+# Cautare
+
+def cautare(flota):
+    text = input("Introduceti marca sau model cautate: ").strip().lower()
+    gasita = []
+    for id_flota in flota:
+        e = flota[id_flota]
+        if text in e["marca"].lower() or text in e["model"].lower():
+            gasita.append(id_flota)
+    if len(gasita) == 0:
+        print("Niciun rezultat.")
+    else:
+        listeaza(flota, gasita)
+
 # Meniu
 def meniu():
     flota = citest_date(NUME_FISIER)
@@ -171,7 +186,7 @@ def meniu():
         print("3. Adaugare masina")
         print("4. Stergere masina")
         # print("5. Actualizare masina")
-        # print("6. Cautare masina")
+        print("6. Cautare masina")
         # print("7. Statistici")
         # print("8. Salvare in fisier")
         print("0. Iesire")
@@ -184,6 +199,8 @@ def meniu():
             adauga(flota)
         elif optiune == "4":
             sterge(flota)
+        elif optiune == "6":
+            cautare(flota)
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
             if r.lower().strip() == "da":
