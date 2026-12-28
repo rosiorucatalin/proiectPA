@@ -19,7 +19,7 @@ def citest_date(nume_fisier):
         masina = {
             "marca": campuri[1],
             "model": campuri[2],
-            "an_fabricatie": str(campuri[3]),
+            "an_fabricatie": int(campuri[3]),
             "km": int(campuri[4]),
             "pret_zi": float(campuri[5]),
             "disponibila": campuri[6].strip().lower() == "da"
@@ -42,7 +42,7 @@ def salveaza_date(nume_fisier, flota):
 # Afisare fisier
 def listeaza(flota, lista_id=None):
     if len(flota) == 0:
-        print("Nu exista nici-o masina in baza de date")
+        print("Nu exista nicio masina in baza de date")
         return
     if lista_id is None:
         lista_id = list(flota.keys())
@@ -91,33 +91,102 @@ def sorteza(flota):
         for j in range (n - 1 - i):
             a = flota[id_flota[j]][camp]
             b = flota[id_flota[j + 1]][camp]
+            if camp == "marca":
+                a = a.lower()
+                b = b.lower()
             if (not descrescator and a > b) or (descrescator and a < b):
                 id_flota[j], id_flota[j + 1] = id_flota[j + 1], id_flota[j]
     listeaza(flota, id_flota)
+    
+def citeste_int(mesaj):
+    while True:
+        try:
+            return int(input(mesaj))
+        except ValueError:
+            print("Introduceti un numar intreg!")
+            
+def citeste_pret(mesaj):
+    while True:
+        try:
+            pret = float(input(mesaj))
+            if pret > 0:
+                return pret
+            print("Pretul trebuie sa fie mai mare decat 0!")
+        except ValueError:
+            print("Introduceti un numar valid (ex: 150.50)!")
+
+# Adaugare
+
+def adauga(flota):
+    if len(flota) == 0:
+        id_nou = 1
+    else:
+        id_nou = max(flota.keys()) + 1
+    
+    print("\Adaugare masina nou (ID automat:", id_nou, ")")
+    marca = input("Marca: ").strip()
+    model = input("Model: ").strip()
+    an_fabricatie = citeste_int("An Fabricatie: ")
+    km = citeste_int("Km: ")
+    pret_zi = citeste_pret("Pret pe zi: ")
+    disponibila = input("Disponibila (da/nu): ").strip().lower() == "da"
+    
+    flota[id_nou] = {
+     "marca" : marca,
+     "model" : model,
+     "an_fabricatie" : an_fabricatie,
+     "km" : km,
+     "pret_zi" : pret_zi,
+     "disponibila": disponibila
+    }
+    print("Masina a fost adaugata!")
+
+# Sterge
+
+def sterge(flota):
+    listeaza(flota)
+    if len(flota) == 0:
+        print("Nu exista masini de sters.")
+        return
+    id_flota = citeste_int("ID-ul masinii pe care doriti sa o stergeti: ")
+    if id_flota not in flota:
+        print("Nu exista masina cu ID-ul respectiv!")
+        return
+    e = flota[id_flota]
+    confirm = input(f"Sigur doriti sa stergeti masina {e['marca']} {e['model']}? (da/nu): ")
+    if confirm.lower().strip() == "da":
+        del flota[id_flota]
+        print("Masina a fost stearsa!")
+    else:
+        print("Stergere anulata!")
 
 # Meniu
 def meniu():
     flota = citest_date(NUME_FISIER)
-    print("S-au incarcat", len(flota), "masini din sifier!")
+    print("S-au incarcat", len(flota), "masini din fisier!")
     while True:
         print("\n========== GESTIUNE FLOTA ==========")
         print("1. Listare masini")
         print("2. Sortare masini")
-        # print("3. Adaugare masina")
-        # print("4. Stergere masina")
+        print("3. Adaugare masina")
+        print("4. Stergere masina")
         # print("5. Actualizare masina")
         # print("6. Cautare masina")
         # print("7. Statistici")
         # print("8. Salvare in fisier")
         print("0. Iesire")
-        optiune = input("Optiune dumneavoastra: ").strip()
+        optiune = input("Optiunea dumneavoastra: ").strip()
         if optiune == "1":
             listeaza(flota)
         elif optiune == "2":
             sorteza(flota) 
+        elif optiune == "3":
+            adauga(flota)
+        elif optiune == "4":
+            sterge(flota)
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
-            if r.lower() == "da":
+            if r.lower().strip() == "da":
                 salveaza_date(NUME_FISIER, flota)
             print("Operatiune terminata cu succes!")
             break
