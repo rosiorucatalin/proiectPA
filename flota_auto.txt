@@ -1,4 +1,4 @@
-1;Volvo;XC50;2004;34543;13.20;nu
+1;Dacia;Logan;2024;5643;25.00;da
 2;Volkswagen;Golf;2019;82000;160.00;nu
 3;Skoda;Octavia;2022;31000;185.00;da
 4;Toyota;Corolla;2020;54000;175.00;da

@@ -1,0 +1,1 @@
+[2026-12-29 20:33:10] Salvare date in flota_auto.txt

@@ -1,6 +1,15 @@
 from tabulate import tabulate
+from datetime import datetime
 
 NUME_FISIER = "flota_auto.txt"
+NUME_LOG = "log.txt"
+
+# Log
+
+def scrie_log(mesaj):
+    acum = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(NUME_LOG, "a", encoding="utf-8") as f:
+        f.write(f"[{acum}] {mesaj}\n")
 
 # Citire fisier
 def citest_date(nume_fisier):
@@ -38,6 +47,7 @@ def salveaza_date(nume_fisier, flota):
                 f"{id_flota};{e['marca']};{e['model']};{e['an_fabricatie']};{e['km']};{e['pret_zi']:.2f};{disp}\n"
             )
     print("Datele au fost salvate in", nume_fisier)
+    scrie_log(f"Salvare date in {nume_fisier}")
 
 # Afisare fisier
 def listeaza(flota, lista_id=None):
@@ -140,6 +150,7 @@ def adauga(flota):
      "disponibila": disponibila
     }
     print("Masina a fost adaugata!")
+    scrie_log(f"Adaugat ID {id_nou}: {marca} {model}")
 
 # Sterge
 def sterge(flota):
@@ -155,9 +166,11 @@ def sterge(flota):
     confirm = input(f"Sigur doriti sa stergeti masina {e['marca']} {e['model']}? (da/nu): ")
     if confirm.lower().strip() == "da":
         del flota[id_flota]
+        scrie_log(f"Sters ID {id_flota}: {e['marca']} {e['model']}")
         print("Masina a fost stearsa!")
     else:
         print("Stergere anulata!")
+    
         
 # Filtrare buget
 def filtrare_buget(flota):
@@ -175,6 +188,39 @@ def filtrare_buget(flota):
     else:
         listeaza(flota, gasite)
         
+# Statistica Flota
+
+def statistica(flota):
+    if len(flota) == 0:
+        print("Nu exista masini in baza de date.")
+        return
+    total = len(flota)
+    disponibile = 0
+    suma_pret = 0
+    suma_km = 0
+    primul_id = list(flota.keys())[0]
+    id_ieftin = primul_id
+    id_scump =  primul_id
+    for id_flota in flota:
+        e = flota[id_flota]
+        disponibile += e["disponibila"]
+        suma_pret += e["pret_zi"]
+        suma_km += e["km"]
+        if e["pret_zi"] < flota[id_ieftin]["pret_zi"]:
+            id_ieftin = id_flota
+        elif e["pret_zi"] > flota[id_scump]["pret_zi"]:
+            id_scump = id_flota
+    indisponibile = total - disponibile
+    pret_mediu = suma_pret / total
+    km_mediu = suma_km / total
+    ieftina = flota[id_ieftin]
+    scumpa = flota[id_scump]
+    print(f"Total masini: {total} (disponibile: {disponibile}, indisponibile: {indisponibile})")
+    print(f"Pretul mediu: {pret_mediu:.2f} lei/zi")
+    print(f"Numarul mediu de km: {km_mediu:.1f}")
+    print(f"Cea mai ieftina: {ieftina['marca']} {ieftina['model']} ({ieftina['pret_zi']:.2f} lei/zi)")
+    print(f"Cea mai scumpa: {scumpa['marca']} {scumpa['model']} ({scumpa['pret_zi']:.2f} lei/zi)")
+
 
 # Actualizare flota
 def actualizare(flota):
@@ -209,7 +255,7 @@ def actualizare(flota):
     if km != "":
         try:
             km_nou = int(km)
-            if km_nou > 0:
+            if km_nou >= 0:
                 e["km"] = km_nou
             else:
                 print("Km introdusi trebuie sa fie > 0. Se pastreaza km vechi")
@@ -230,14 +276,17 @@ def actualizare(flota):
     if disponibila != "":
         if disponibila in ("da", "nu"):
             e["disponibila"] = (disponibila == "da")
-        print("Datele au fost modificate cu succes!")
-    else:
-        print("Valoare invalida, se pastreaza statusul vechi!")
+        else:
+            print("Valoare invalida, se pastreaza statusul vechi!")
+    print("Datele au fost modificate cu succes!")
+    scrie_log(f"Actualizat ID {id_flota}: {e['marca']} {e['model']}")
         
 # Cautare
 
 def cautare(flota):
     text = input("Introduceti marca sau modelul cautat: ").strip().lower()
+    if text == "":
+        return
     gasite = []
     for id_flota in flota:
         e = flota[id_flota]
@@ -263,6 +312,7 @@ def meniu():
         print("6. Cautare masina")
         print("7. Filtrare dupa buget")
         print("8. Salvare in fisier")
+        print("9. Statistica")
         print("0. Iesire")
         optiune = input("Optiunea dumneavoastra: ").strip()
         if optiune == "1":
@@ -281,6 +331,8 @@ def meniu():
             filtrare_buget(flota)
         elif optiune == "8":
             salveaza_date(NUME_FISIER, flota)
+        elif optiune == "9":
+            statistica(flota)
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
             if r.lower().strip() == "da":
