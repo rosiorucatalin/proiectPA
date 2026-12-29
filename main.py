@@ -5,13 +5,13 @@ NUME_FISIER = "flota_auto.txt"
 NUME_LOG = "log.txt"
 NUME_RAPORT = "raport_disponibile.txt"
 
-# Log
-
+# Scriere log.txt
 def scrie_log(mesaj):
     acum = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(NUME_LOG, "a", encoding="utf-8") as f:
         f.write(f"[{acum}] {mesaj}\n")
-        
+
+# Vizualizare log.txt
 def vezi_log():
     try:
         with open(NUME_LOG, "r", encoding="utf-8") as f:
@@ -23,10 +23,6 @@ def vezi_log():
                 print(file_content)
     except FileNotFoundError:
         print("Fisierul log.txt nu exista")
-        
-
-    
-        
 
 # Citire fisier
 def citest_date(nume_fisier):
@@ -73,7 +69,6 @@ def listeaza(flota, lista_id=None):
         return
     if lista_id is None:
         lista_id = list(flota.keys())
-
     randuri = []
     for id_flota in lista_id:
         e = flota[id_flota]
@@ -87,7 +82,6 @@ def listeaza(flota, lista_id=None):
             f"{e['pret_zi']:.2f}",
             disp
         ])
-
     antet = ["ID", "Marca", "Model", "An fabricatie", "Km", "Pret zi", "Disponibila"]
     print(tabulate(randuri, headers=antet, tablefmt="github"))
     print("Total flota:", len(lista_id))
@@ -143,13 +137,11 @@ def citeste_pret(mesaj):
             print("Introduceti un numar valid (ex: 150.50)!")
 
 # Adaugare
-
 def adauga(flota):
     if len(flota) == 0:
         id_nou = 1
     else:
         id_nou = max(flota.keys()) + 1
-    
     print("Adaugare masina nou (ID automat:", id_nou, ")")
     marca = input("Marca: ").strip()
     model = input("Model: ").strip()
@@ -231,7 +223,6 @@ def export_raport(flota):
     scrie_log(f"Export raport in {NUME_RAPORT} ({len(disponibila)} masini)")
     
 # Statistica Flota
-
 def statistica(flota):
     if len(flota) == 0:
         print("Nu exista masini in baza de date.")
@@ -324,7 +315,6 @@ def actualizare(flota):
     scrie_log(f"Actualizat ID {id_flota}: {e['marca']} {e['model']}")
         
 # Cautare
-
 def cautare(flota):
     text = input("Introduceti marca sau modelul cautat: ").strip().lower()
     if text == "":
