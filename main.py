@@ -3,6 +3,7 @@ from datetime import datetime
 
 NUME_FISIER = "flota_auto.txt"
 NUME_LOG = "log.txt"
+NUME_RAPORT = "raport_disponibile.txt"
 
 # Log
 
@@ -22,6 +23,9 @@ def vezi_log():
                 print(file_content)
     except FileNotFoundError:
         print("Fisierul log.txt nu exista")
+        
+
+    
         
 
 # Citire fisier
@@ -201,6 +205,31 @@ def filtrare_buget(flota):
     else:
         listeaza(flota, gasite)
         
+# Export raport
+def export_raport(flota):
+    if len(flota) == 0:
+        print("Nu exista masini in baza de date.")
+        return
+    disponibila = []
+    for id_flota in flota:
+       if flota[id_flota]["disponibila"]:
+           disponibila.append(id_flota)
+    if len(disponibila) == 0:
+        print("Nu exista masini disponibile pentru raport")
+        return
+    randuri = []
+    for id_flota in disponibila:
+        e = flota[id_flota]
+        randuri.append([id_flota, e["marca"], e["model"], e["an_fabricatie"], e["km"], f"{e['pret_zi']:.2f}"])
+    antet = ["ID", "MARCA", "MODEL", "An fabricatie", "Km", "Pret zi"]
+    data_curenta = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    with open(NUME_RAPORT, "w", encoding="utf-8") as f:
+        f.write(f"RAPORT MASINI DISPONIBILE ({data_curenta})\n\n")
+        f.write(tabulate(randuri, headers=antet, tablefmt="github"))
+        f.write(f"\n\nTotal masioni disponibile: {len(disponibila)}\n")
+    print(f"Raportul a fost salvat in {NUME_RAPORT}")
+    scrie_log(f"Export raport in {NUME_RAPORT} ({len(disponibila)} masini)")
+    
 # Statistica Flota
 
 def statistica(flota):
@@ -271,7 +300,7 @@ def actualizare(flota):
             if km_nou >= 0:
                 e["km"] = km_nou
             else:
-                print("Km introdusi trebuie sa fie > 0. Se pastreaza km vechi")
+                print("Km introdusi trebuie sa fie >= 0. Se pastreaza km vechi")
         except ValueError:
             print("Km invalid. Se pastreaza valoarea veche")
     pret_zi = input(f"Pret pe zi [{e['pret_zi']}]: ").strip()
@@ -327,6 +356,7 @@ def meniu():
         print("8. Salvare in fisier")
         print("9. Statistica")
         print("10. Vezi Log")
+        print("11. Raport masini")
         print("0. Iesire")
         optiune = input("Optiunea dumneavoastra: ").strip()
         if optiune == "1":
@@ -349,6 +379,8 @@ def meniu():
             statistica(flota)
         elif optiune == "10":
             vezi_log()
+        elif optiune == "11":
+            export_raport(flota)
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
             if r.lower().strip() == "da":
