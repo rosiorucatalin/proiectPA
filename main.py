@@ -142,7 +142,6 @@ def adauga(flota):
     print("Masina a fost adaugata!")
 
 # Sterge
-
 def sterge(flota):
     listeaza(flota)
     if len(flota) == 0:
@@ -159,10 +158,29 @@ def sterge(flota):
         print("Masina a fost stearsa!")
     else:
         print("Stergere anulata!")
+        
+# Filtrare buget
+def filtrare_buget(flota):
+    if len(flota) == 0:
+        print("Nu exista masini in baza de date.")
+        return
+    buget = citeste_pret("Introduceti bugetul maxim pe zi: ")
+    gasite = []
+    for id_flota in flota:
+        e = flota[id_flota]
+        if e["disponibila"] and e["pret_zi"] <= buget:
+            gasite.append(id_flota)
+    if len(gasite) == 0:
+        print("Nu avem nici o masina in bugetul dumneavoastra!")
+    else:
+        listeaza(flota, gasite)
+        
 
 # Actualizare flota
-
 def actualizare(flota):
+    if len(flota) == 0:
+        print("Nu exista masini in baza de date.")
+        return
     listeaza(flota)
     id_flota = citeste_int("ID-ul masinii de modificat: ")
     if id_flota not in flota:
@@ -179,10 +197,24 @@ def actualizare(flota):
         e["model"] = model
     an_fabricatie = input(f"An fabricatie [{e['an_fabricatie']}]: ").strip()
     if an_fabricatie != "":
-        e["an_fabricatie"] = an_fabricatie
+        try:
+            an_fabricatie_nou = int(an_fabricatie)
+            if an_fabricatie_nou > 0:
+                e["an_fabricatie"] = an_fabricatie_nou
+            else:
+                print("Anul trebuie sa fie > 0. Se pastreaza valoarea veche")
+        except ValueError:
+            print("An invalid. Se pastreaza valoarea veche")
     km = input(f"Km [{e['km']}]: ").strip()
     if km != "":
-        e["km"] = km
+        try:
+            km_nou = int(km)
+            if km_nou > 0:
+                e["km"] = km_nou
+            else:
+                print("Km introdusi trebuie sa fie > 0. Se pastreaza km vechi")
+        except ValueError:
+            print("Km invalid. Se pastreaza valoarea veche")
     pret_zi = input(f"Pret pe zi [{e['pret_zi']}]: ").strip()
     if pret_zi != "":
         try:
@@ -196,9 +228,12 @@ def actualizare(flota):
     disp_curent = "da" if e["disponibila"] else "nu"
     disponibila = input(f"Disponibila (da/nu) [{disp_curent}]: ").strip().lower()
     if disponibila != "":
-        e["disponibila"] = (disponibila == "da")
-    print("Datele au fost modificate cu succes!")
-    
+        if disponibila in ("da", "nu"):
+            e["disponibila"] = (disponibila == "da")
+        print("Datele au fost modificate cu succes!")
+    else:
+        print("Valoare invalida, se pastreaza statusul vechi!")
+        
 # Cautare
 
 def cautare(flota):
@@ -226,7 +261,7 @@ def meniu():
         print("4. Stergere masina")
         print("5. Actualizare masina")
         print("6. Cautare masina")
-        # print("7. Statistici")
+        print("7. Filtrare dupa buget")
         print("8. Salvare in fisier")
         print("0. Iesire")
         optiune = input("Optiunea dumneavoastra: ").strip()
@@ -242,6 +277,8 @@ def meniu():
             actualizare(flota)
         elif optiune == "6":
             cautare(flota)
+        elif optiune == "7":
+            filtrare_buget(flota)
         elif optiune == "8":
             salveaza_date(NUME_FISIER, flota)
         elif optiune == "0":
