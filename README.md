@@ -34,8 +34,16 @@ Din meniul principal poti:
 7. Filtra masinile disponibile care se incadreaza intr-un buget zilnic maxim.
 8. Salva modificarile in `flota_auto.txt`.
 9. Afisa statistici despre flota: numarul de masini disponibile si indisponibile, pretul mediu pe zi, kilometrajul mediu, precum si masinile cu cele mai mici si mai mari tarife.
+10. Vizualiza istoricul actiunilor salvate in `log.txt` direct din consola.
+11. Exporta un raport tabelar cu masinile disponibile in fisierul `raport_disponibile.txt` (cu data generarii si totalul acestora).
 
-La iesire, aplicatia intreaba daca vrei sa salvezi modificarile. Operatiile de adaugare, actualizare, stergere si salvare sunt inregistrate in `log.txt`.
+La iesire, aplicatia intreaba daca vrei sa salvezi modificarile. Operatiile de adaugare, actualizare, stergere, salvare si export raport sunt inregistrate cu data si ora in `log.txt`.
+
+## Fisierele aplicatiei
+
+- `flota_auto.txt` – baza de date a masinilor
+- `log.txt` – istoricul actiunilor efectuate
+- `raport_disponibile.txt` – raportul exportat cu masinile disponibile
 
 ## Formatul fisierului de date
 
