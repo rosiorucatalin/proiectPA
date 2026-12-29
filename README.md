@@ -1,13 +1,13 @@
 # Gestionare flota auto
 
-Proiect de facultate realizat in Python pentru afisarea si sortarea unei flote auto. Datele masinilor sunt pastrate in fisierul `flota_auto.txt`.
+Aplicatie in Python pentru gestionarea unei flote auto. Datele masinilor sunt incarcate din si salvate in fisierul `flota_auto.txt`.
 
 ## Cerinte
 
 - Python 3
-- `tabulate`
+- Pachetul `tabulate`
 
-Instalarea pachetului necesar:
+Instaleaza dependinta cu:
 
 ```powershell
 py -m pip install tabulate
@@ -23,5 +23,26 @@ py main.py
 
 ## Functionalitati
 
-- Afisarea masinilor intr-un tabel
-- Sortarea dupa marca, pret, kilometraj sau disponibilitate
+Din meniul principal poti:
+
+1. Lista masinile intr-un tabel, impreuna cu ID-ul, marca, modelul, anul fabricatiei, kilometrajul, pretul pe zi si disponibilitatea.
+2. Sorta masinile crescator sau descrescator dupa marca, pretul pe zi, kilometraj sau disponibilitate.
+3. Adauga masini cu ID generat automat.
+4. Sterge o masina dupa ID, cu confirmarea stergerii.
+5. Actualiza datele unei masini. Campurile lasate goale raman neschimbate; valorile numerice si disponibilitatea sunt validate.
+6. Cauta masini dupa marca sau model.
+7. Filtra masinile disponibile care se incadreaza intr-un buget zilnic maxim.
+8. Salva modificarile in `flota_auto.txt`.
+9. Afisa statistici despre flota: numarul de masini disponibile si indisponibile, pretul mediu pe zi, kilometrajul mediu, precum si masinile cu cele mai mici si mai mari tarife.
+
+La iesire, aplicatia intreaba daca vrei sa salvezi modificarile. Operatiile de adaugare, actualizare, stergere si salvare sunt inregistrate in `log.txt`.
+
+## Formatul fisierului de date
+
+Fisierul `flota_auto.txt` contine cate o masina pe linie, cu campurile separate prin punct si virgula:
+
+```text
+ID;marca;model;an_fabricatie;km;pret_zi;disponibila
+```
+
+Pentru disponibilitate se folosesc valorile `da` si `nu`. La salvare, pretul pe zi este scris cu doua zecimale.
