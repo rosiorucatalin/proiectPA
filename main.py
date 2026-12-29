@@ -123,7 +123,7 @@ def adauga(flota):
     else:
         id_nou = max(flota.keys()) + 1
     
-    print("\Adaugare masina nou (ID automat:", id_nou, ")")
+    print("Adaugare masina nou (ID automat:", id_nou, ")")
     marca = input("Marca: ").strip()
     model = input("Model: ").strip()
     an_fabricatie = citeste_int("An Fabricatie: ")
@@ -199,28 +199,20 @@ def actualizare(flota):
         e["disponibila"] = (disponibila == "da")
     print("Datele au fost modificate cu succes!")
     
-
-
-            # "marca": campuri[1],
-            # "model": campuri[2],
-            # "an_fabricatie": int(campuri[3]),
-            # "km": int(campuri[4]),
-            # "pret_zi": float(campuri[5]),
-            # "disponibila": campuri[6].strip().lower() == "da"
-
 # Cautare
 
 def cautare(flota):
-    text = input("Introduceti marca sau model cautate: ").strip().lower()
-    gasita = []
+    text = input("Introduceti marca sau modelul cautat: ").strip().lower()
+    gasite = []
     for id_flota in flota:
         e = flota[id_flota]
         if text in e["marca"].lower() or text in e["model"].lower():
-            gasita.append(id_flota)
-    if len(gasita) == 0:
-        print("Niciun rezultat.")
+            gasite.append(id_flota)
+    if len(gasite) == 0:
+        print("Niciun rezultat gasit!")
     else:
-        listeaza(flota, gasita)
+        listeaza(flota, gasite)
+
 
 # Meniu
 def meniu():
@@ -235,7 +227,7 @@ def meniu():
         print("5. Actualizare masina")
         print("6. Cautare masina")
         # print("7. Statistici")
-        # print("8. Salvare in fisier")
+        print("8. Salvare in fisier")
         print("0. Iesire")
         optiune = input("Optiunea dumneavoastra: ").strip()
         if optiune == "1":
@@ -250,6 +242,8 @@ def meniu():
             actualizare(flota)
         elif optiune == "6":
             cautare(flota)
+        elif optiune == "8":
+            salveaza_date(NUME_FISIER, flota)
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
             if r.lower().strip() == "da":
