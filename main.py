@@ -10,6 +10,19 @@ def scrie_log(mesaj):
     acum = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(NUME_LOG, "a", encoding="utf-8") as f:
         f.write(f"[{acum}] {mesaj}\n")
+        
+def vezi_log():
+    try:
+        with open(NUME_LOG, "r", encoding="utf-8") as f:
+            file_content = f.read()
+            if file_content.strip() == "":
+                print("Nu exista inca date de afisat in log.txt")
+            else:
+                print("\n--- ISTORIC ACTIUNI ---")
+                print(file_content)
+    except FileNotFoundError:
+        print("Fisierul log.txt nu exista")
+        
 
 # Citire fisier
 def citest_date(nume_fisier):
@@ -313,6 +326,7 @@ def meniu():
         print("7. Filtrare dupa buget")
         print("8. Salvare in fisier")
         print("9. Statistica")
+        print("10. Vezi Log")
         print("0. Iesire")
         optiune = input("Optiunea dumneavoastra: ").strip()
         if optiune == "1":
@@ -333,6 +347,8 @@ def meniu():
             salveaza_date(NUME_FISIER, flota)
         elif optiune == "9":
             statistica(flota)
+        elif optiune == "10":
+            vezi_log()
         elif optiune == "0":
             r = input("Salvati modificarile inainte de iesire? (da/nu): ")
             if r.lower().strip() == "da":
